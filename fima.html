@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Eternal World of Fima & Muntasir</title>
+    <style>
+        :root {
+            --primary-crimson: #4a111b;
+            --romantic-rose: #933c4c;
+            --blush-pink: #f7e1e1;
+            --cream-bg: #fffbf4;
+            --gold-accent: #cf944a;
+            --text-dark: #201a1a;
+            --card-shadow: 0 15px 35px rgba(74, 17, 27, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* --- Ambient Heart Background Particles --- */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* --- Custom Deep Rich Scrollbar --- */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--cream-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--romantic-rose); border-radius: 5px; }
+
+        /* --- Elegant Hero Dashboard Header --- */
+        header {
+            text-align: center;
+            padding: 140px 20px 80px 20px;
+            background: linear-gradient(to bottom, #ffeaea, var(--cream-bg));
+            border-bottom: 1px solid rgba(207, 148, 74, 0.25);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 5rem;
+            color: var(--primary-crimson);
+            font-weight: 400;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        header p {
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--romantic-rose);
+            letter-spacing: 2px;
+        }
+
+        .grand-divider {
+            font-size: 2.2rem;
+            color: var(--gold-accent);
+            margin: 25px 0;
+        }
+
+        /* --- Section Nav Tabs --- */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: -30px auto 60px auto;
+            position: relative;
+ z-index: 10;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid var(--blush-pink);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 30px;
+            color: var(--primary-crimson);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary-crimson);
+            color: white;
+            border-color: var(--primary-crimson);
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Devotion Entry Box --- */
+        .love-letter-grand {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 90px auto;
+            font-size: 1.3rem;
+            background: white;
+            padding: 50px 40px;
+            border-radius: 12px;
+            border: 1px solid var(--blush-pink);
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+
+        .love-letter-grand::before {
+            content: '“';
+            position: absolute;
+            top: 10px;
+            left: 30px;
+            font-size: 5rem;
+            color: var(--blush-pink);
+        }
+
+        /* --- Photo Presentation Modules --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.6rem;
+            color: var(--primary-crimson);
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .section-title span {
+            display: block;
+            font-size: 1rem;
+            color: var(--gold-accent);
+            margin-top: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            margin-bottom: 120px;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(207, 148, 74, 0.2);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-align: center;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-accent);
+            box-shadow: 0 20px 40px rgba(74, 17, 27, 0.12);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .compliment {
+            margin-top: 20px;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--primary-crimson);
+            font-weight: bold;
+        }
+
+        .sub-caption {
+            font-size: 0.95rem;
+            color: #555;
+            margin-top: 6px;
+        }
+
+        /* --- Dynamic Quote Board --- */
+        .heart-quotes {
+            background-color: var(--primary-crimson);
+            color: #fff;
+            padding: 100px 40px;
+            text-align: center;
+            border-radius: 16px;
+            margin-bottom: 120px;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        #quote-text {
+            font-size: 1.8rem;
+            max-width: 950px;
+            margin: 0 auto 40px auto;
+            font-style: italic;
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.5;
+        }
+
+        /* --- Buttons Styling --- */
+        .btn {
+            background-color: var(--gold-accent);
+            color: var(--primary-crimson);
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            border-radius: 50px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn:hover {
+            background-color: white;
+            color: var(--primary-crimson);
+            transform: translateY(-2px);
+        }
+
+        /* --- Amusements Playground Area --- */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 40px;
+            margin-bottom: 120px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--blush-pink);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 400px;
+        }
+
+        .game-card h3 {
+            color: var(--primary-crimson);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 400;
+            border-bottom: 1px solid var(--blush-pink);
+            padding-bottom: 10px;
+        }
+
+        .game-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .calc-input {
+            width: 85%;
+            padding: 12px;
+            margin: 10px auto;
+            border: 1px solid var(--romantic-rose);
+            border-radius: 6px;
+            font-size: 1.05rem;
+            text-align: center;
+            background-color: var(--cream-bg);
+        }
+
+        #calc-result, #compliment-wheel-result, #fortune-result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--romantic-rose);
+            font-size: 1.25rem;
+            min-height: 50px;
+        }
+
+        .quiz-option {
+            background: var(--cream-bg);
+            border: 1px solid var(--blush-pink);
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+        .quiz-option:hover {
+            background: var(--blush-pink);
+            transform: scale(1.02);
+        }
+
+        .catch-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin-top: 15px;
+            background: var(--cream-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px dashed var(--romantic-rose);
+        }
+
+        /* --- Memory Match Game Matrix --- */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            height: 60px;
+            background-color: var(--romantic-rose);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: transparent;
+            user-select: none;
+            transition: background-color 0.3s;
+        }
+
+        .memory-card.flipped {
+            background-color: var(--blush-pink);
+            color: var(--primary-crimson);
+        }
+
+        .memory-card.matched {
+            background-color: #d4edda;
+            color: #155724;
+            cursor: default;
+        }
+
+        /* --- Tab Management Utilities --- */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.6s ease; }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: var(--blush-pink);
+            color: var(--primary-crimson);
+            font-size: 1.05rem;
+            border-top: 1px solid rgba(207, 148, 74, 0.3);
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg" id="ambient-hearts"></div>
+
+    <header>
+        <h1>Fima</h1>
+        <p>A Beautiful World Built Just For You</p>
+        <div class="grand-divider">❦</div>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('gallery')">The Gallery of Grace</button>
+        <button class="tab-btn" onclick="switchTab('games')">Amusements Playground</button>
+    </div>
+
+    <div class="container">
+        
+        <div class="love-letter-grand">
+            <p style="font-style: italic; color: var(--romantic-rose); margin-bottom: 12px; font-size: 1.4rem;">To My Beautiful Wife Fima,</p>
+            <p>Happy 19th year of life to the most breathtakingly gorgeous queen in the universe. every look, every frown, and every radiant smile of yours makes my world complete. I love you with all my soul, forever and always.</p>
+            <p style="margin-top: 25px; font-weight: bold; color: var(--primary-crimson); letter-spacing: 2px; font-size: 1.2rem;">With Everlasting Devotion, Muntasir</p>
+        </div>
+
+        <div id="gallery-tab" class="tab-content active">
+            <h2 class="section-title">The Many Dimensions of Your Beauty <span>10 Precious Frames</span></h2>
+
+            <div class="gallery-grid">
+                <div class="photo-card">
+                    <img src="photo_6138497929988214988_y.jpg" alt="Fima Elegant Style">
+                    <div class="compliment">"Pure Elegance Personified"</div>
+                    <div class="sub-caption">The gorgeous, classic look that left me completely breathless.</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo_6131738166860386235_y.jpg" alt="Fima Cutest Pout">
+                    <div class="compliment">"The Cutest Expression on Earth"</div>
+                    <div class="sub-caption">Even when you make playful faces, you look incredibly adorable.</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo_6131738166860386236_y.jpg" alt="Fima Brightest Smile">
+                    <div class="compliment">"A Smile Worth a Million Worlds"</div>
+                    <div class="sub-caption">Your joyful laugh lights up my entire sky instantly.</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo_6131738166860386237_y.jpg" alt="Fima Sweet Pose">
+                    <div class="compliment">"Unmatched Sweetness and Grace"</div>
+                    <div class="sub-caption">Every glance from behind your glasses radiates pure beauty.</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo_6131738166860386238_y.jpg" alt="Fima Candid Laugh">
+                    <div class="compliment">"My Absolute Favorite View"</div>
+                    <div class="sub-caption">Your pure, unforced happiness is all I want to protect forever.</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo_6131738166860386242_y.jpg" alt="Fima Striking Eyes">
+                    <div class="compliment">"Captivating, Soulful Eyes"</div>
+                    <div class="sub-caption">I could look straight into your eyes for a lifetime and never look away.</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo_6138497929988215019_y.jpg" alt="Fima Soft Aesthetic">
+                    <div class="compliment">"Gentle as a Midnight Dream"</div>
+                    <div class="sub-caption">The elegant, flowing curls of your dark hair frame you so perfectly.</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo_6138497
